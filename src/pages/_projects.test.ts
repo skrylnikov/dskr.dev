@@ -147,3 +147,26 @@ test('existing project previews and cards remain on their route-specific surface
 		}
 	}
 });
+
+
+test('Orbital has localized cards and home previews', () => {
+	for (const [homeRoute, projectsRoute, prefix, description] of [
+		['.', 'projects', '/projects/', 'Онлайн-проект Orbital.'],
+		['en', 'en/projects', '/en/projects/', 'Orbital is an online project.'],
+	]) {
+		const preview = requireOne(loadPage(homeRoute).querySelectorAll(`a[href="${prefix}#orbital"]`), 'Orbital preview');
+		assert.match(preview.textContent ?? '', /Orbital/);
+		assert.ok(preview.closest('li')?.textContent?.includes(description));
+		const card = requireOne(loadPage(projectsRoute).querySelectorAll('article#orbital'), 'Orbital card');
+		assert.equal(card.querySelector('h2')?.textContent?.trim(), 'Orbital');
+		assert.equal(card.querySelector('.project-description')?.textContent?.trim(), description);
+		assert.equal(card.querySelector('.eyebrow')?.textContent?.trim(), 'PROJECT');
+		assert.equal(card.querySelector('.project-art strong')?.textContent, 'Orbital');
+		assert.equal(card.querySelector('.project-art code')?.textContent, 'orbital.dskr.dev');
+		const link = requireOne(card.querySelectorAll('a'), 'Orbital live link');
+		assert.equal(link.getAttribute('href'), 'https://orbital.dskr.dev');
+		assert.equal(link.getAttribute('target'), '_blank');
+		assert.equal(link.getAttribute('rel'), 'noreferrer');
+		assert.equal(card.querySelector('.stack-list'), null);
+	}
+});
