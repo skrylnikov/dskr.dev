@@ -1,6 +1,6 @@
 export interface Project {
 	slug: string;
-	github: string;
+	github?: string;
 	live?: string;
 	image?: string;
 	stack: string[];
@@ -52,5 +52,12 @@ export const projects: Project[] = [
 			title: 'dskr.photos',
 			description: 'Curated photo albums featuring images from trips, walks, and city events.',
 		},
+	},
+	{
+		slug: 'orbital',
+		live: 'https://orbital.dskr.dev',
+		stack: [],
+		ru: { title: 'Orbital', description: 'Онлайн-проект Orbital.' },
+		en: { title: 'Orbital', description: 'Orbital is an online project.' },
 	},
 ];
