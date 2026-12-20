@@ -3,9 +3,11 @@ name = "cm/orbital-01"
 author = "CM"
 created = "2026-12-20T04:10:49Z"
 base = "0161f336e9d50b84c226b68cfc062e659bc34e0d"
-status = "open"
-head = "0161f336e9d50b84c226b68cfc062e659bc34e0d"
+status = "merged"
+head = "4e4189bf89d56e880f2b0dd5b92b196ad45e9593"
 ready_head = "4e4189bf89d56e880f2b0dd5b92b196ad45e9593"
+merged_as = "d7a440ae5dd3e377e2300c3b0a05317a960679d3"
+merged_by = "CM <cm@localhost>"
 external_id = "orbital#01"
 
 [[revisions]]
