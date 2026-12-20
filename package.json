@@ -54,7 +54,7 @@
     "@mantine/core": "9.9.1",
     "@mantine/hooks": "9.9.1",
     "@mantine/tiptap": "9.9.1",
-    "@playwright/test": "1.64.1",
+    "@playwright/test": "1.66.0",
     "@tiptap/core": "3.35.3",
     "@tiptap/extension-code-block": "3.35.3",
     "@tiptap/extension-details": "3.35.3",
