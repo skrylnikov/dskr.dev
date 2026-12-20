@@ -3,9 +3,11 @@ name = "cm/deps-01"
 author = "CM"
 created = "2026-12-20T04:09:29Z"
 base = "01c5fee41e4d75970a08521c20666ecc2ad6c948"
-status = "open"
-head = "01c5fee41e4d75970a08521c20666ecc2ad6c948"
+status = "merged"
+head = "654ca04e73c485bbcf80a45e8994a71abdc7c7ce"
 ready_head = "654ca04e73c485bbcf80a45e8994a71abdc7c7ce"
+merged_as = "181f70bab11f980d53d855f0c09719560d2e493f"
+merged_by = "CM <cm@localhost>"
 external_id = "deps#01"
 
 [[revisions]]
