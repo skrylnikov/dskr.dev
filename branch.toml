@@ -1,0 +1,8 @@
+format = 1
+name = "cm/deps-01"
+author = "CM"
+created = "2026-12-20T04:09:29Z"
+base = "01c5fee41e4d75970a08521c20666ecc2ad6c948"
+status = "open"
+head = "01c5fee41e4d75970a08521c20666ecc2ad6c948"
+external_id = "deps#01"
