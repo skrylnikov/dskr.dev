@@ -86,8 +86,13 @@ test('upload video in the media dialog, edit it and reopen it as a playable vide
 	await page.locator('.tiptap').fill('До видео.');
 	await page.locator('.tiptap').press('End');
 	await page.keyboard.press('Enter');
-	await page.keyboard.type('После видео.');
+	await page.keyboard.insertText('После видео.');
+	await expect(page.locator('.tiptap > p').last()).toHaveText('После видео.');
 	await page.keyboard.press('Home');
+	await expect.poll(() => page.locator('.tiptap > p').last().evaluate((paragraph) => {
+		const selection = window.getSelection();
+		return paragraph.contains(selection?.anchorNode ?? null) && selection?.anchorOffset === 0;
+	})).toBe(true);
 	await page.getByRole('button', { name: 'Фото / видео', exact: true }).click();
 	const modal = page.getByRole('dialog', { name: 'Фото / видео', exact: true });
 	await modal.locator('input[type=file]').setInputFiles(resolve('.state/admin-e2e/video.mp4'));
@@ -266,16 +271,15 @@ test('create draft chapter, insert gallery and preview it through Astro', async 
 	await expect(preview.getByRole('heading', { level: 1 })).toHaveText(
 		'Глава из браузера',
 	);
-	await expect(preview.locator('travel-gallery img')).toHaveCount(1);
-	await expect
-		.poll(() =>
-			preview
-				.locator('travel-gallery img')
-				.evaluate(
-					(img: HTMLImageElement) => img.complete && img.naturalWidth > 0,
-				),
-		)
-		.toBeTruthy();
+	const image = preview.locator('travel-gallery img');
+	await expect(image).toHaveCount(1);
+	// Astro can reload the preview while the image is decoding.
+	await expect(async () => {
+		const loaded = await image.evaluate(
+			(img: HTMLImageElement) => img.complete && img.naturalWidth > 0,
+		);
+		expect(loaded).toBe(true);
+	}).toPass({ timeout: 15_000 });
 });
 test('prepare upload locally, persist captions and display pending S3 status', async ({
 	page,

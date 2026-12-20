@@ -42,7 +42,7 @@ test('latest trip is determined by start date', () => {
 	assert.deepEqual(buildTravelCatalog([old, trip()], []).trips.map((t) => t.data.slug), ['trip', 'old']);
 });
 test('gallery validation rejects arbitrary URLs and duplicate media', () => {
-	const media = { id: 'one', kind: 'video', width: 100, height: 200, duration: 3, alt: { ru: 'Кадр', en: 'Frame' }, url: `/media/${'a'.repeat(64)}/video.mp4`, poster: `/media/${'a'.repeat(64)}/poster.jpeg` };
+	const media = { id: 'one', kind: 'video' as const, width: 100, height: 200, duration: 3, alt: { ru: 'Кадр', en: 'Frame' }, url: `/media/${'a'.repeat(64)}/video.mp4`, poster: `/media/${'a'.repeat(64)}/poster.jpeg` };
 	assert.equal(gallerySchema.safeParse({ id: 'g', items: [media] }).success, true);
 	assert.equal(gallerySchema.safeParse({ id: 'g', items: [media, media] }).success, false);
 	assert.equal(gallerySchema.safeParse({ id: 'g', items: [{ ...media, url: 'javascript:alert(1)' }] }).success, false);
