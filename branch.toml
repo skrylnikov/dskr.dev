@@ -5,4 +5,12 @@ created = "2026-12-20T04:10:49Z"
 base = "0161f336e9d50b84c226b68cfc062e659bc34e0d"
 status = "open"
 head = "0161f336e9d50b84c226b68cfc062e659bc34e0d"
+ready_head = "4e4189bf89d56e880f2b0dd5b92b196ad45e9593"
 external_id = "orbital#01"
+
+[[revisions]]
+n = 1
+head = "4e4189bf89d56e880f2b0dd5b92b196ad45e9593"
+base = "0161f336e9d50b84c226b68cfc062e659bc34e0d"
+time = "2026-12-20T04:12:39Z"
+desc = "400cc8ba6a41692c"
