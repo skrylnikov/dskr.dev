@@ -23,17 +23,10 @@
     "indie:migrate": "tsx services/indie/src/migrate.ts",
     "indie:test": "tsx --test services/indie/src/*.test.ts"
   },
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.15.0",
-      "onFail": "download"
-    },
-    "runtime": {
-      "name": "node",
-      "version": "24.x",
-      "onFail": "download"
-    }
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": "24.x",
+    "pnpm": "12.15.0"
   },
   "repository": {
     "type": "git",
@@ -71,6 +64,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
     "astro": "7.5.2",
+    "node": "runtime:24.x",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "rehype-external-links": "3.0.0",
