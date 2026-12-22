@@ -3,9 +3,11 @@ name = "cm/orbitalcard-01"
 author = "CM"
 created = "2026-12-22T14:38:15Z"
 base = "17fb3dc67c121c9f7ef952db9979c2cee050b4e4"
-status = "open"
+status = "merged"
 head = "2aa7054dae0e7bccb0d9a9f4dcb14fbd71e321ed"
 ready_head = "2aa7054dae0e7bccb0d9a9f4dcb14fbd71e321ed"
+merged_as = "04b85f98c0f22ded898ea098016719b8fec7c25b"
+merged_by = "CM <cm@localhost>"
 external_id = "orbitalcard#01"
 
 [[revisions]]
