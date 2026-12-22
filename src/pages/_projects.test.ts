@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import sharp from 'sharp';
 import { parseHTML } from 'linkedom';
 
 const distDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../dist');
@@ -149,24 +150,41 @@ test('existing project previews and cards remain on their route-specific surface
 });
 
 
-test('Orbital has localized cards and home previews', () => {
+test('Orbital has localized cards and home previews', async () => {
+	const order = ['dskr-dev', 'phoronis', 'dskr-photos', 'orbital'];
+	const screenshots: Buffer[] = [];
 	for (const [homeRoute, projectsRoute, prefix, description] of [
-		['.', 'projects', '/projects/', 'Онлайн-проект Orbital.'],
-		['en', 'en/projects', '/en/projects/', 'Orbital is an online project.'],
+		['.', 'projects', '/projects/', 'Интерактивные итоги 2026 года в моей домашней лаборатории. Как я перешёл от Docker Compose к кластеру k3s, что хранится на домашних серверах и сколько устройств подключено к умному дому.'],
+		['en', 'en/projects', '/en/projects/', 'An interactive look back at my home lab in 2026. How I moved from Docker Compose to a k3s cluster, what’s on my servers and how many devices make up my smart home.'],
 	]) {
-		const preview = requireOne(loadPage(homeRoute).querySelectorAll(`a[href="${prefix}#orbital"]`), 'Orbital preview');
+		const home = loadPage(homeRoute);
+		const page = loadPage(projectsRoute);
+		assert.deepEqual(Array.from(home.querySelectorAll('.project-links a'), a => a.getAttribute('href')),
+			order.map(slug => prefix + '#' + slug));
+		assert.deepEqual(Array.from(page.querySelectorAll('.project-card'), card => card.id), order);
+		const preview = requireOne(home.querySelectorAll(`a[href="${prefix}#orbital"]`), 'Orbital preview');
 		assert.match(preview.textContent ?? '', /Orbital/);
-		assert.ok(preview.closest('li')?.textContent?.includes(description));
-		const card = requireOne(loadPage(projectsRoute).querySelectorAll('article#orbital'), 'Orbital card');
+		assert.equal(preview.closest('li')?.querySelector('p')?.textContent?.trim(), description);
+		const card = requireOne(page.querySelectorAll('article#orbital'), 'Orbital card');
 		assert.equal(card.querySelector('h2')?.textContent?.trim(), 'Orbital');
 		assert.equal(card.querySelector('.project-description')?.textContent?.trim(), description);
-		assert.equal(card.querySelector('.eyebrow')?.textContent?.trim(), 'PROJECT');
-		assert.equal(card.querySelector('.project-art strong')?.textContent, 'Orbital');
-		assert.equal(card.querySelector('.project-art code')?.textContent, 'orbital.dskr.dev');
+		const label = requireOne(card.querySelectorAll('.eyebrow'), 'Orbital label');
+		assert.equal(label.textContent?.trim(), 'SELFHOSTING WRAPPED 2026');
+		assert.equal(label.nextElementSibling, card.querySelector('h2'));
+		assert.equal(card.querySelector('.project-art'), null);
+		const image = requireOne(card.querySelectorAll('.project-visual img'), 'Orbital screenshot');
+		const src = `/assets/orbital-${homeRoute === '.' ? 'ru' : 'en'}.webp`;
+		assert.equal(image.getAttribute('src'), src);
+		const bytes = readFileSync(join(distDir, src));
+		assert.deepEqual(bytes, readFileSync(join(distDir, '../public', src)));
+		const screenshot = sharp(bytes);
+		assert.equal((await screenshot.metadata()).format, 'webp');
+		screenshots.push(await screenshot.raw().toBuffer());
 		const link = requireOne(card.querySelectorAll('a'), 'Orbital live link');
 		assert.equal(link.getAttribute('href'), 'https://orbital.dskr.dev');
 		assert.equal(link.getAttribute('target'), '_blank');
 		assert.equal(link.getAttribute('rel'), 'noreferrer');
 		assert.equal(card.querySelector('.stack-list'), null);
 	}
+	assert.ok(!screenshots[0].equals(screenshots[1]), 'localized screenshots must differ');
 });

@@ -768,6 +768,25 @@ pre {
 	object-fit: cover;
 }
 
+.project-card--orbital {
+	scroll-margin-top: 9rem;
+}
+
+.project-card--orbital .project-visual {
+	min-height: 0;
+	background: #060b16;
+}
+
+.project-card--orbital .project-visual > img {
+	height: auto;
+	min-height: 100%;
+	object-fit: contain;
+}
+
+.project-card--orbital .project-content {
+	gap: 1.5rem;
+}
+
 .project-card--phoronis .project-visual {
 	background: #07111c;
 }

@@ -4,8 +4,8 @@ export interface Project {
 	live?: string;
 	image?: string;
 	stack: string[];
-	ru: { title: string; description: string };
-	en: { title: string; description: string };
+	ru: { title: string; description: string; image?: string };
+	en: { title: string; description: string; image?: string };
 }
 
 export const projects: Project[] = [
@@ -57,7 +57,7 @@ export const projects: Project[] = [
 		slug: 'orbital',
 		live: 'https://orbital.dskr.dev',
 		stack: [],
-		ru: { title: 'Orbital', description: 'Онлайн-проект Orbital.' },
-		en: { title: 'Orbital', description: 'Orbital is an online project.' },
+		ru: { title: 'Orbital', image: '/assets/orbital-ru.webp', description: 'Интерактивные итоги 2026 года в моей домашней лаборатории. Как я перешёл от Docker Compose к кластеру k3s, что хранится на домашних серверах и сколько устройств подключено к умному дому.' },
+		en: { title: 'Orbital', image: '/assets/orbital-en.webp', description: 'An interactive look back at my home lab in 2026. How I moved from Docker Compose to a k3s cluster, what’s on my servers and how many devices make up my smart home.' },
 	},
 ];
