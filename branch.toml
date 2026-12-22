@@ -5,4 +5,12 @@ created = "2026-12-22T14:38:15Z"
 base = "17fb3dc67c121c9f7ef952db9979c2cee050b4e4"
 status = "open"
 head = "2aa7054dae0e7bccb0d9a9f4dcb14fbd71e321ed"
+ready_head = "2aa7054dae0e7bccb0d9a9f4dcb14fbd71e321ed"
 external_id = "orbitalcard#01"
+
+[[revisions]]
+n = 1
+head = "2aa7054dae0e7bccb0d9a9f4dcb14fbd71e321ed"
+base = "17fb3dc67c121c9f7ef952db9979c2cee050b4e4"
+time = "2026-12-22T14:38:24Z"
+desc = "ffa53eed7d253b4e"
