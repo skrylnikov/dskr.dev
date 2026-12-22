@@ -2,7 +2,7 @@
 key = "lesson-3"
 kind = "lesson"
 number = 3
-state = "active"
+state = "replaced"
 version = "v-9de6b5fe7172a61b"
 seq = 1
 author = "analyst"
